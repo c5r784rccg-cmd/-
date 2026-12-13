@@ -1,0 +1,19 @@
+name: connect-pritunl-vpn
+
+on:
+  workflow_dispatch:
+
+jobs:
+  connect-vpn:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pritunl Profile
+        id: pritunl-connection
+        uses: nathanielvarona/pritunl-client-github-action@v1
+        with:
+          profile-file: ${{ secrets.PRITUNL_PROFILE_FILE }}
+          profile-pin: ${{ secrets.PRITUNL_PROFILE_PIN }}
+          vpn-mode: ovpn
